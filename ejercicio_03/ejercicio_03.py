@@ -61,25 +61,39 @@ Ejecuta este archivo desde la carpeta principal con:
     python -m ejercicio_03.ejercicio_03
 """
 
+from ejercicio_02.ejercicio_02 import contar_desde_limite
 
 def reporte_grupos(grupos, nota_minima=60):
-    pass
+    reporte = []
 
+    for numero_grupo, notas in enumerate(grupos, start=1):
+        cantidad = len(notas)
+        aprobados = contar_desde_limite(notas, nota_minima)
+        reprobados = cantidad - aprobados
+
+        reporte.append({
+            "grupo": numero_grupo,
+            "cantidad": cantidad,
+            "aprobados": aprobados,
+            "reprobados": reprobados,
+        })
+
+    return reporte
 
 # ---------------------------------------------------------------------
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Qué devuelve enumerate() en cada iteración?
-#
-#
+# Una tupla (indice, elemento) con el número de grupo (empezando en 1) y la lista de notas del grupo.
+
 # 2. ¿Qué parte del problema resuelve el ciclo?
-#
-#
+# Recorre cada grupo, calcula cantidad y reprobados, arma cada diccionario y construye la lista del reporte.
+
 # 3. ¿Qué parte resuelve la función recursiva?
-#
-#
-# 4. ¿Por qué un grupo vacío debe aparecer en el reporte aunque no tenga
-#    estudiantes?
+# Cuenta cuántas notas del grupo son mayores o iguales que nota_minima (los aprobados).
+
+# 4. ¿Por qué un grupo vacío debe aparecer en el reporte aunque no tenga estudiantes?
+# Porque es un grupo existente en la lista con 0 estudiantes, 0 aprobados y 0 reprobados; omitirlo alteraría la numeración o el registro de grupos.
 #
 #
 
