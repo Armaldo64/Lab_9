@@ -94,43 +94,58 @@ from ejercicio_05.ejercicio_05 import extraer_valores
 
 def sumar_cola(valores, i=0, acumulado=0):
     """Suma desde la posición i hasta el final, agregada a acumulado."""
-    pass
+    if i == len(valores):
+        return acumulado
+
+    return sumar_cola(valores, i + 1, acumulado + valores[i])
 
 
 # Parte B ---------------------------------------------------------------
 
 def reporte_sucursales(ventas):
-    pass
-
+    sucursales = []
+    ventas_totales = 0
+    for nombre, registros in ventas.items():
+        valores = extraer_valores(registros)
+        cantidad_ventas = len(valores)
+        total = sumar_cola(valores)
+        ventas_totales += total
+        sucursales.append({"nombre" : nombre,
+                           "cantidad_ventas" : cantidad_ventas,
+                           "total" : total
+                           })
+    return({
+        "sucursales" : sucursales,
+        "total_general" : ventas_totales
+    })
 
 # ---------------------------------------------------------------------
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Qué devuelve ventas.items() en cada iteración?
-#
+# Una tupla (clave, valor) con el nombre de la sucursal y su lista anidada de registros.
 #
 # 2. ¿Qué responsabilidad tiene cada una de estas funciones?
-#    extraer_valores():
-#    sumar_cola():
-#    reporte_sucursales():
+#    extraer_valores(): Aplana las listas anidadas manteniendo el orden de izquierda a derecha.
+#    sumar_cola(): Suma los valores planos de forma recursiva de cola usando acumulado.
+#    reporte_sucursales(): Recorre las sucursales, arma cada reporte y calcula el total general.
 #
 # 3. Completa la traza de sumar_cola([10, 20, 30]):
 #
 #    Llamada |  i  | acumulado
 #    --------|-----|----------
 #       1    |  0  |    0
-#       2    |     |
-#       3    |     |
-#       4    |     |
+#       2    |  1  |    10
+#       3    |  2  |    30
+#       4    |  3  |    60
 #
 # 4. ¿Por qué sumar_cola() es recursiva de cola?
-#
+# Porque la llamada recursiva es la última operación y su retorno se devuelve sin sumas ni cálculos pendientes.
 #
 # 5. ¿En cuál de estas dos expresiones queda una suma pendiente después
 #    de la llamada?
-#    return valores[i] + sumar(valores, i + 1)
+#    return valores[i] + sumar(valores, i + 1)  <-- Queda suma pendiente aquí.
 #    return sumar_cola(valores, i + 1, acumulado + valores[i])
-#
 #
 
 
