@@ -31,26 +31,35 @@ Requisitos
 
 
 def extraer_valores(datos):
-    pass
-
+    result = []
+    for dato in datos:
+        if isinstance(dato, list):
+            result.extend(extraer_valores(dato))
+        else:
+            result.append(dato)
+    return result
 
 # ---------------------------------------------------------------------
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Qué devuelve la función cuando recibe una lista vacía?
-#
+# Una lista vacía: [].
 #
 # 2. ¿Qué diferencia hay entre incorporar un número e incorporar el
 #    resultado de una llamada recursiva?
-#
+# Un número se agrega como un solo elemento con append(); la llamada recursiva devuelve una lista y se desempaqueta con extend().
 #
 # 3. Dibuja únicamente las llamadas a extraer_valores() para
 #    [1, [2, [], [1]], 4]. ¿Cuántas llamadas se realizan, incluyendo las
 #    de listas vacías?
-#
+# extraer_valores([1, [2, [], [1]], 4])
+#   |-- extraer_valores([2, [], [1]])
+#   |     |-- extraer_valores([])
+#   |     |-- extraer_valores([1])
+# Total: 4 llamadas.
 #
 # 4. ¿Por qué cada llamada necesita su propia lista de resultados?
-#
+# Para construir y devolver el tramo plano de su subnivel de forma aislada, sin mezclar ni mutar listas compartidas entre ramas.
 #
 
 
